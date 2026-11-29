@@ -59,10 +59,13 @@ jobs:
           cp build/*.pdf dist/
           ls dist | wc -l
       - name: Publish
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: pdfs
-          name: Grantha PDFs (rebuilt from vedamantra-book)
-          body: Built by .github/workflows/pdfs.yml from vedamantra-book. Each run replaces these files.
-          files: dist/*.pdf
-          make_latest: true
+        # replace the whole release: updating assets in place fails for files
+        # that already exist (the action uploads them in parallel)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete pdfs --yes --cleanup-tag 2>/dev/null || true
+          gh release create pdfs dist/*.pdf --latest \
+            --title "Grantha PDFs (rebuilt from vedamantra-book)" \
+            --notes "Built by .github/workflows/pdfs.yml from vedamantra-book. Each run replaces these files."
+          gh release view pdfs --json assets --jq '.assets | length'
