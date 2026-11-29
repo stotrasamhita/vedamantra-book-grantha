@@ -7,6 +7,8 @@
 \newbool{print}
 \setbool{kindle}{false}
 \setbool{print}{true}
+\newbool{aranyakabook}
+\setbool{aranyakabook}{true} % Will suppress brahmana counts etc. if true
 \ifbool{kindle}{\usepackage[paperwidth=126mm,paperheight=168mm,left=5mm,right=5mm,top=15mm,bottom=20mm]{geometry}}{\usepackage[top=1.5cm, bottom=1.8cm, left=1.5cm, right=1.5cm,paperwidth=148mm,paperheight=210mm]{geometry}}
 
 \input{preamble}
@@ -24,7 +26,7 @@
 \Large
 % \setmainfont[Scale=0.50,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}
 %\setmainfont[Scale=0.50,Script=Grantha,Mapping=tex-text,FakeStretch=1.08]{Noto Serif Grantha}
-%\setmainfont[Scale=0.50,Script=Grantha,Mapping=tex-text]{Chandas}
+%\setmainfont[Script=Grantha,Mapping=tex-text]{Chandas}
 \setmainfont[Scale=0.50,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}
 %\setmainfont[Scale=0.50,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}
 \fontsize{19pt}{23pt}\selectfont

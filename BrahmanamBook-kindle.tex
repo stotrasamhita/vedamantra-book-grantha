@@ -3,11 +3,14 @@
 \documentclass[oneside,14pt]{book}
 \usepackage{etoolbox}
 \usepackage{extsizes}
+\usepackage{ulem}
 
 \newbool{kindle}
 \newbool{print}
 \setbool{kindle}{true}
 \setbool{print}{false}
+\newbool{aranyakabook}
+\setbool{aranyakabook}{false} % Will suppress brahmana counts etc. if true
 \ifbool{kindle}{\usepackage[paperwidth=104.5mm,paperheight=139.5mm,left=3mm,right=3mm,top=9mm,bottom=9mm]{geometry}
 \addtolength{\headsep}{-8mm}
 \addtolength{\footskip}{-4mm}
@@ -16,7 +19,7 @@
 \input{preamble}
 \newcommand{\chaptertitle}{}
 \renewcommand{\chapt}[1]{%
-\chapter[#1]{\fontspec[FakeBold=1.0,FakeStretch=1.0,Scale=0.50,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}॥#1॥}%
+\chapter[#1]{\fontspec[Scale=0.50,FakeBold=1.0,FakeStretch=1.0,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}॥#1॥}%
 \renewcommand{\chaptertitle}{(#1)}
 }
 \lhead[\fancyplain{}{\pagenumfont \thepage}]
@@ -44,6 +47,16 @@
 \input{brahmanas}
 \newpage\mbox{}
 \clearemptydoublepage
+\renewcommand{\prashnaend}[2]{{
+\begin{center}
+#1\\॥#2
+\par 𑌆𑌰𑌣𑍍𑌯𑌕𑍇 𑌆𑌦𑌿𑌤𑌃 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiKanda}} \hspace{4ex} 𑌬𑍍𑌰𑌾𑌹𑍍𑌮𑌣𑍇 𑌆𑌦𑌿𑌤𑌃 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiAdi}}
+
+\closesectionlink
+
+\end{center}}%
+}
+\setcounter{panchadiKanda}{0}
 \chapt{𑌤𑍈𑌤𑍍𑌤𑌿𑌰𑍀𑌯 𑌆𑌰𑌣𑍍𑌯𑌕𑌮𑍍}
 \input{"aranyakas/ArunaPrashnah.tex"}\clearpage
 \input{"aranyakas/SahaVai.tex"}\clearpage
@@ -55,6 +68,16 @@
 \input{"aranyakas/Mahanarayanopanishat.tex"}\clearpage
 \newpage\mbox{}
 \clearemptydoublepage
+\setcounter{panchadiKanda}{0}
+\renewcommand{\prashnaend}[2]{{
+\begin{center}
+#1\\॥#2
+\par 𑌕𑌾𑌠𑌕𑍇 𑌆𑌦𑌿𑌤𑌃 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiKanda}} \hspace{4ex} 𑌬𑍍𑌰𑌾𑌹𑍍𑌮𑌣𑍇 𑌆𑌦𑌿𑌤𑌃 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiAdi}}
+
+\closesectionlink
+
+\end{center}}%
+}
 \input{"aranyakas/Kathaka.tex"}
 %\mbox{}\clearemptydoublepage
 \end{document}

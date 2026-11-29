@@ -1,0 +1,83 @@
+% !TeX program = XeLaTeX
+% !TeX root = BrahmanamBook-kindle.tex
+\documentclass[oneside,14pt]{book}
+\usepackage{etoolbox}
+\usepackage{extsizes}
+\usepackage{ulem}
+
+\newbool{kindle}
+\newbool{print}
+\setbool{kindle}{true}
+\setbool{print}{false}
+\newbool{aranyakabook}
+\setbool{aranyakabook}{false} % Will suppress brahmana counts etc. if true
+\ifbool{kindle}{\usepackage[paperwidth=140mm,paperheight=185mm,left=3mm,right=3mm,top=9mm,bottom=9mm]{geometry}
+\addtolength{\headsep}{-8mm}
+\addtolength{\footskip}{-4mm}
+\addtolength{\textheight}{8mm}}{\usepackage[top=1.5cm, bottom=1.8cm, left=1.5cm, right=1.5cm,paperwidth=148mm,paperheight=210mm]{geometry}}
+
+\input{preamble}
+\newcommand{\chaptertitle}{}
+\renewcommand{\chapt}[1]{%
+\chapter[#1]{\fontspec[Scale=0.50,FakeBold=1.0,FakeStretch=1.0,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}॥#1॥}%
+\renewcommand{\chaptertitle}{(#1)}
+}
+\lhead[\fancyplain{}{\pagenumfont \thepage}]
+   {\fancyplain{}{{\leftmark\ \chaptertitle}}}
+\rhead[\fancyplain{}{{\leftmark\ \chaptertitle)}}]
+   {\fancyplain{}{\pagenumfont \thepage}}
+\fancyfoot[C]{\mbox{}}
+\renewcommand{\footrulewidth}{0.4pt}% default is 0pt
+\ifbool{print}{%Margin changes for print
+\addtolength{\evensidemargin}{-0.5cm}
+\addtolength{\oddsidemargin}{0.5cm}}{}
+
+\begin{document}
+\newcommand{\titletext}{𑌤𑍈𑌤𑍍𑌤𑌿𑌰𑍀𑌯\linebreak\mbox{}\linebreak 𑌬𑍍𑌰𑌾𑌹𑍍𑌮𑌣𑌮𑍍}
+\input{frontmatter}
+
+
+\renewcommand{\partname}{𑌵𑌿𑌭𑌾𑌗𑌃}
+\renewcommand{\thepart}{{\dndigit{\arabic{part}}}}
+% \large
+\setmainfont[Scale=0.50,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}
+% \fontsize{14pt}{16pt}\selectfont
+%The following alters word spacing to ensure that words aren't too close to one another!
+\spaceskip=1\fontdimen2\font plus 1\fontdimen3\font minus 1.25\fontdimen4\font
+\input{brahmanas}
+\newpage\mbox{}
+\clearemptydoublepage
+\renewcommand{\prashnaend}[2]{{
+\begin{center}
+#1\\॥#2
+\par 𑌆𑌰𑌣𑍍𑌯𑌕𑍇 𑌆𑌦𑌿𑌤𑌃 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiKanda}} \hspace{4ex} 𑌬𑍍𑌰𑌾𑌹𑍍𑌮𑌣𑍇 𑌆𑌦𑌿𑌤𑌃 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiAdi}}
+
+\closesectionlink
+
+\end{center}}%
+}
+\setcounter{panchadiKanda}{0}
+\chapt{𑌤𑍈𑌤𑍍𑌤𑌿𑌰𑍀𑌯 𑌆𑌰𑌣𑍍𑌯𑌕𑌮𑍍}
+\input{"aranyakas/ArunaPrashnah.tex"}\clearpage
+\input{"aranyakas/SahaVai.tex"}\clearpage
+\input{"aranyakas/Chittissruk.tex"}\clearpage
+\input{"aranyakas/NamoVache.tex"}\clearpage
+\input{"aranyakas/DevaVai.tex"}\clearpage
+\input{"aranyakas/PareyuvaMsam.tex"}\clearpage
+\input{"aranyakas/Taittiriyopanishat.tex"}\clearpage
+\input{"aranyakas/Mahanarayanopanishat.tex"}\clearpage
+\newpage\mbox{}
+\clearemptydoublepage
+\setcounter{panchadiKanda}{0}
+\renewcommand{\prashnaend}[2]{{
+\begin{center}
+#1\\॥#2
+\par 𑌕𑌾𑌠𑌕𑍇 𑌆𑌦𑌿𑌤𑌃 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiKanda}} \hspace{4ex} 𑌬𑍍𑌰𑌾𑌹𑍍𑌮𑌣𑍇 𑌆𑌦𑌿𑌤𑌃 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiAdi}}
+
+\closesectionlink
+
+\end{center}}%
+}
+\input{"aranyakas/Kathaka.tex"}
+%\mbox{}\clearemptydoublepage
+\end{document}

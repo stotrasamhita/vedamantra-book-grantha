@@ -42,8 +42,6 @@
 \newcount\tempone \newcount\temptwo
 \newcommand{\devanumber}[1]{%
 \num=#1\devanumberrecurse}
-\newcommand\ul[1]{%
-\raisebox{-3pt}{\hspace{0.25ex}\underline{\hspace{-0.25ex}\raisebox{3pt}{\smash{{#1}}}\hspace{-0.25ex}}}\hspace{0.25ex}}
 \newcommand{\devanumberrecurse}{%
 {\tempone=\num
 %  \showthe\tempone\ %
@@ -61,7 +59,7 @@
 }}
 
 \newcommand{\devadigit}{%
-\ifcase\tempone0\or1\or2\or3\or4\or5\or6\or7\or8\or9\fi%\number\tempone%
+\ifcase\tempone௦\or௧\or௨\or௩\or௪\or௫\or௬\or௭\or௮\or௯\fi%\number\tempone%
 }
 
 \newcommand{\dndigit}[1]{%
@@ -415,5 +413,50 @@
 %\smallskip
 }
 
-\RequirePackage{bbding}
+% bbding is in TeX Live's large font bundle; without it, the ornament comes from Noto Sans Symbols 2
+\IfFileExists{bbding.sty}{\RequirePackage{bbding}}{\newcommand{\EightFlowerPetal}{{\fontspec{Noto Sans Symbols2}\symbol{"273F}}}}
+
+\providecommand{\blank}{\underline{\hspace{2em}}}   % a gap to fill in (a name, a gotra)
+\IfFileExists{mantra.sty}{\RequirePackage{mantra}}{}   % \ts \tb \ta citations (tools/convert.py)
+% used by the current vedamantra-book sources
+\RequirePackage{ulem}\normalem
+\providecommand{\closesub}{\medskip\centerline{\EightFlowerPetal}}
+% vedamantra-book links the closing ornament back to the section start; here it is a plain ornament
+\providecommand{\closesectionlink}{\medskip\centerline{\EightFlowerPetal}}
+
+%%% LATIN TEXT %%%
+% Noto Serif Grantha has no ASCII; ASCII runs (English stage directions,
+% brackets) switch to Noto Serif by themselves. Breaks at \- show no hyphen,
+% as in Grantha books.
+\DeclareRobustCommand{\-}{\discretionary{}{}{}}
+\newfontfamily\gsv@latin{Noto Serif}
+\newXeTeXintercharclass\gsv@ascii
+\count@=`\!
+\loop\XeTeXcharclass\count@=\gsv@ascii \ifnum\count@<`\~ \advance\count@ by 1 \repeat
+\XeTeXcharclass"2013=\gsv@ascii \XeTeXcharclass"2014=\gsv@ascii \XeTeXcharclass"2026=\gsv@ascii \XeTeXcharclass"00B7=\gsv@ascii
+\XeTeXinterchartoks 0 \gsv@ascii = {\begingroup\gsv@latin}
+\XeTeXinterchartoks 4095 \gsv@ascii = {\begingroup\gsv@latin}
+\XeTeXinterchartoks \gsv@ascii 0 = {\endgroup}
+\XeTeXinterchartoks \gsv@ascii 4095 = {\endgroup}
+\AtBeginDocument{\XeTeXinterchartokenstate=1}
+
+%%% SVARAS (Grantha) %%%
+% \gsv{flags}{akshara}: the svaras drawn as in Grantha Yajurveda books, centred on
+% the akshara. a = anudatta, a bar under 75% of it, just below its deepest
+% letter; s = svarita, a cup above its tallest letter; d = dirgha svarita, a
+% stroke above. Sizes are in em of the Grantha font, which the books scale
+% to 0.5 (so .84em is about .42 of the text's visible size). XeTeX measures the glyphs, so a deep stack or a tall letter
+% pushes the line apart only where it has to. tools/convert.py writes \gsv.
+\RequirePackage{pict2e}
+\XeTeXuseglyphmetrics=1 % box heights and depths from the glyphs' own ink
+\newsavebox\gsv@box
+\newlength\gsvgap \setlength\gsvgap{.25em}
+\newlength\gsvth \setlength\gsvth{.1em}
+\newcommand\gsv@cup{{\setlength\unitlength{.01em}\linethickness{\gsvth}%
+  \begin{picture}(84,40)\qbezier(0,40)(0,0)(42,0)\qbezier(42,0)(84,0)(84,40)\end{picture}}}
+\DeclareRobustCommand\gsv[2]{\leavevmode\sbox\gsv@box{#2}%
+  \in@{a}{#1}\ifin@\rlap{\hspace{.125\wd\gsv@box}\rule[\dimexpr-\dp\gsv@box-\gsvgap-\gsvth\relax]{.75\wd\gsv@box}{\gsvth}}\fi
+  \in@{s}{#1}\ifin@\rlap{\hspace{\dimexpr.5\wd\gsv@box-.42em\relax}\raisebox{\dimexpr\ht\gsv@box+\gsvgap\relax}{\gsv@cup}}\fi
+  \in@{d}{#1}\ifin@\rlap{\hspace{\dimexpr.5\wd\gsv@box-.5\gsvth\relax}\rule[\dimexpr\ht\gsv@box+\gsvgap\relax]{\gsvth}{.6em}}\fi
+  \usebox\gsv@box}
 \newcommand{\closesection}{\medskip\centerline{\EightFlowerPetal\EightFlowerPetal\EightFlowerPetal}}

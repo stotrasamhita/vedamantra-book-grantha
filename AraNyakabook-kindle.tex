@@ -8,6 +8,8 @@
 \newbool{print}
 \setbool{kindle}{true}
 \setbool{print}{false}
+\newbool{aranyakabook}
+\setbool{aranyakabook}{true} % Will suppress brahmana counts etc. if true
 \ifbool{kindle}{\usepackage[paperwidth=104.5mm,paperheight=139.5mm,left=3mm,right=3mm,top=9mm,bottom=9mm]{geometry}
 \addtolength{\headsep}{-8mm}
 \addtolength{\footskip}{-4mm}
@@ -16,7 +18,7 @@
 \input{preamble}
 \newcommand{\chaptertitle}{}
 \renewcommand{\chapt}[1]{%
-\chapter[#1]{\fontspec[FakeBold=1.0,FakeStretch=1.0,Scale=0.50,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}॥#1॥}%
+\chapter[#1]{\fontspec[Scale=0.50,FakeBold=1.0,FakeStretch=1.0,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}॥#1॥}%
 \renewcommand{\chaptertitle}{(#1)}
 }
 \lhead[\fancyplain{}{\pagenumfont \thepage}]

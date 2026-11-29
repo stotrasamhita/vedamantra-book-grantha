@@ -8,8 +8,23 @@
   \def\vhrulefill#1{\leavevmode\leaders\hrule\@height#1\hfill \kern\z@}
 \makeatother
 \newcounter{anuvakam}
+\newcounter{panchadi}
+\newcounter{panchadiAdi}
+\newcommand{\ip}{\stepcounter{panchadi}\stepcounter{panchadiAdi}}
 \newcommand{\anuvakamend}[1][]{\refstepcounter{anuvakam}%[-1ex]
-\newline\ifthenelse{\equal{#1}{}}{\mbox{}}{{\small #1॥}}\nolinebreak[4]\vhrulefill{2.5pt}\raisebox{-4pt}{\bfseries{[\devanumber{\arabic{anuvakam}}]}}%\hrulefill
+\newline\baselineskip=12pt\ifthenelse{\equal{#1}{}}{\mbox{}}{{\scriptsize #1॥\devanumber{\arabic{panchadi}}॥}}\nolinebreak[4]\vhrulefill{1.6pt}\raisebox{-3pt}{\bfseries{[\devanumber{\arabic{anuvakam}}]}}%\hrulefill
+\vspace{-1pt}\setcounter{panchadi}{0}
+}
+\ifbool{aranyakabook}{\newcommand{\prashnaend}[2]{}}{
+\newcommand{\prashnaend}[2]{{
+\begin{center}
+#1\\॥#2
+\par 𑌆𑌰𑌣𑍍𑌯𑌕𑍇 𑌆𑌦𑌿𑌤𑌃 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiKanda}} \hspace{4ex} 𑌬𑍍𑌰𑌾𑌹𑍍𑌮𑌣𑍇 𑌆𑌦𑌿𑌤𑌃 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiAdi}}
+
+\closesectionlink
+
+\end{center}}%
+}
 }
 \chapt{𑌤𑍈𑌤𑍍𑌤𑌿𑌰𑍀𑌯 𑌆𑌰𑌣𑍍𑌯𑌕𑌮𑍍}
 \input{"aranyakas/ArunaPrashnah.tex"}\clearpage
@@ -20,4 +35,14 @@
 \input{"aranyakas/PareyuvaMsam.tex"}\clearpage
 \input{"aranyakas/Taittiriyopanishat.tex"}\clearpage
 \input{"aranyakas/Mahanarayanopanishat.tex"}\clearpage
+
+\ifbool{aranyakabook}{}{\renewcommand{\prashnaend}[2]{{
+\begin{center}
+#1\\॥#2
+\par 𑌕𑌾𑌠𑌕𑍇 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiKanda}} \hspace{4ex} 𑌬𑍍𑌰𑌾𑌹𑍍𑌮𑌣𑍇 𑌆𑌦𑌿𑌤𑌃 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiAdi}}
+
+\end{center}}%
+}
+}
+
 \input{"aranyakas/Kathaka.tex"}

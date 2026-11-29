@@ -7,13 +7,24 @@
   \def\vhrulefill#1{\leavevmode\leaders\hrule\@height#1\hfill \kern\z@}
 \makeatother
 \newcounter{anuvakam}
+\newcounter{panchadi}
+\newcounter{panchadiKanda}
+\newcounter{panchadiAdi}
+\newcommand{\ip}{\stepcounter{panchadi}\stepcounter{panchadiAdi}\stepcounter{panchadiKanda}}
 \newcommand{\anuvakamend}[1][]{\refstepcounter{anuvakam}%[-1ex]
-\newline\ifthenelse{\equal{#1}{}}{\mbox{}}{{\scriptsize #1॥}}\nolinebreak[4]\vhrulefill{2.5pt}\raisebox{-4pt}{\bfseries{[\devanumber{\arabic{anuvakam}}]}}%\hrulefill
+\newline\baselineskip=12pt\ifthenelse{\equal{#1}{}}{\mbox{}}{{\scriptsize #1॥\devanumber{\arabic{panchadi}}॥}}\nolinebreak[4]\vhrulefill{1.6pt}\raisebox{-3pt}{\bfseries{[\devanumber{\arabic{anuvakam}}]}}%\hrulefill
+\vspace{-1pt}\setcounter{panchadi}{0}
 }
+\newcommand{\kandaend}{\setcounter{panchadiKanda}{0}}
 \newcommand{\prashnaend}[5]{{{\scriptsize
 {#1}\\#2\\#3}%
 % \fontsize{19pt}{23pt}\selectfont
 \begin{center}
 #4\\॥#5
-\end{center}}}
+\par 𑌅𑌷𑍍𑌟𑌕𑍇 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiKanda}} \hspace{4ex} 𑌆𑌦𑌿𑌤𑌃 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiAdi}}
+
+\closesection
+
+\end{center}}%
+}
 \input{"ashtakas/TaittiriyaBrahmanam-Ashtakams.tex"}

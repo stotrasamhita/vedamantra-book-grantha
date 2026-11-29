@@ -2,6 +2,7 @@
 % !TeX root = BrahmanamBook-kindle.tex
 \documentclass[oneside,12pt]{book}
 \usepackage{etoolbox}
+\usepackage{ulem}
 
 \newbool{kindle}
 \newbool{print}
@@ -13,7 +14,7 @@
 \input{preamble}
 \newcommand{\chaptertitle}{}
 \renewcommand{\chapt}[1]{%
-\chapter[#1]{\fontspec[FakeBold=1.0,FakeStretch=1.0,Scale=0.50,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}॥#1॥}%
+\chapter[#1]{\fontspec[Scale=0.50,FakeBold=1.0,FakeStretch=1.0,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}॥#1॥}%
 \renewcommand{\chaptertitle}{(#1)}
 }
 \lhead[\fancyplain{}{\pagenumfont\large\thepage}]
@@ -36,7 +37,7 @@
 \Large
 % \setmainfont[Scale=0.50,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}
 %\setmainfont[Scale=0.50,Script=Grantha,Mapping=tex-text,FakeStretch=1.08]{Noto Serif Grantha}
-%\setmainfont[Scale=0.50,Script=Grantha,Mapping=tex-text]{Chandas}
+%\setmainfont[Script=Grantha,Mapping=tex-text]{Chandas}
 \setmainfont[Scale=0.50,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}
 %\setmainfont[Scale=0.50,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}
 \fontsize{19pt}{23pt}\selectfont

@@ -91,15 +91,13 @@ urlcolor=blue				% colour of external links
 \makeatletter
   \def\vhrulefill#1{\leavevmode\leaders\hrule\@height#1\hfill \kern\z@}
 \makeatother
-\newcounter{anuvakam}
+\providecommand{\ip}{}\newcounter{anuvakam}\newcounter{panchadi}
 \newcommand{\anuvakamend}[1][]{\refstepcounter{anuvakam}%[-1ex]
 \newline\ifthenelse{\equal{#1}{}}{\mbox{}}{{\small #1॥}}\nolinebreak[4]\vhrulefill{2.5pt}\raisebox{-4pt}{\bfseries{[\devanumber{\arabic{anuvakam}}]}}%\hrulefill
 }
-\newcommand{\prashnaend}[5]{{\scriptsize
-{#1}\\#2\\#3}%
-\begin{center}
-#4\\॥#5
-\end{center}}
+\NewDocumentCommand{\prashnaend}{m m g g g}{% 2 to 5 arguments, as the sources give them
+{\small #1\\#2\IfValueT{#3}{\\#3}}%
+\IfValueT{#4}{\begin{center}#4\IfValueT{#5}{\\॥#5}\end{center}}}
 \chapt{𑌤𑍈𑌤𑍍𑌤𑌿𑌰𑍀𑌯 𑌬𑍍𑌰𑌾𑌹𑍍𑌮𑌣𑌮𑍍}
 \input{"FPATH"}
 \vfill

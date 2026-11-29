@@ -15,14 +15,30 @@
 \input{"mantras/DurgaSuktam.tex"}
 \input{"mantras/ShriSuktam.tex"}\clearpage
 \input{"mantras/MedhaSuktam.tex"}\clearpage
+\input{"mantras/RudraSuktam.tex"}
+\input{"mantras/VarunaSuktam.tex"}
+\input{"mantras/BrahmaSuktam.tex"}
 \input{"mantras/BhagyaSuktam.tex"}
 \input{"mantras/PavamanaSuktam.tex"}
 \input{"mantras/AyushyaSuktam.tex"}
 \input{"mantras/NavagrahaSuktam.tex"}\newpage
 \input{"mantras/NakshatraSuktam.tex"}
 \input{"mantras/Ganapatyatharvashirsham.tex"}
-\input{"mantras/MrtyunjayaHomaMantrah.tex"}
+\input{"mantras/MrtyunjayaJapaMantrah.tex"}
+\begingroup
+\newcommand{\chaptertitle}{}
+\renewcommand{\chapt}[1]{%
+\chapter[#1]{\fontspec[Scale=0.50,FakeBold=1.0,FakeStretch=1.0,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}॥#1॥}%
+\renewcommand{\chaptertitle}{(#1)}
+}
+\lhead[\fancyplain{}{\pagenumfont \thepage}]
+   {\fancyplain{}{{\leftmark\ \chaptertitle}}}
+\rhead[\fancyplain{}{{\leftmark\ \chaptertitle)}}]
+   {\fancyplain{}{\pagenumfont \thepage}}
+\fancyfoot[C]{\mbox{}}
+
 \input{"mantras/MahaNyasah.tex"}
+\endgroup
 \input{"mantras/RudraPadaPatha.tex"}
 \input{"mantras/MantraPushpam.tex"}
 \input{"mantras/DashaShantayah.tex"}

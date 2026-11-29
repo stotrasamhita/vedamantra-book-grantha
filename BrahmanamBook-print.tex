@@ -2,11 +2,14 @@
 % !TeX root = BrahmanamBook-print.tex
 \documentclass[twoside,12pt]{book}
 \usepackage{etoolbox}
+\usepackage{ulem}
 
 \newbool{kindle}
 \newbool{print}
 \setbool{kindle}{false}
 \setbool{print}{true}
+\newbool{aranyakabook}
+\setbool{aranyakabook}{false} % Will suppress brahmana counts etc. if true
 \ifbool{kindle}{\usepackage[paperwidth=126mm,paperheight=168mm,left=5mm,right=5mm,top=15mm,bottom=20mm]{geometry}}{\usepackage[top=1.5cm, bottom=1.8cm, left=1.5cm, right=1.5cm,paperwidth=148mm,paperheight=210mm]{geometry}}
 
 \input{preamble}
@@ -21,18 +24,24 @@
 
 \renewcommand{\partname}{𑌵𑌿𑌭𑌾𑌗𑌃}
 \renewcommand{\thepart}{{\dndigit{\arabic{part}}}}
-\Large
-% \setmainfont[Scale=0.50,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}
-%\setmainfont[Scale=0.50,Script=Grantha,Mapping=tex-text,FakeStretch=1.08]{Noto Serif Grantha}
-%\setmainfont[Scale=0.50,Script=Grantha,Mapping=tex-text]{Chandas}
+% \large
 \setmainfont[Scale=0.50,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}
-%\setmainfont[Scale=0.50,Script=Grantha,Mapping=tex-text]{Noto Serif Grantha}
-\fontsize{19pt}{23pt}\selectfont
+% \fontsize{14pt}{16pt}\selectfont
 %The following alters word spacing to ensure that words aren't too close to one another!
 \spaceskip=1\fontdimen2\font plus 1\fontdimen3\font minus 1.25\fontdimen4\font
 \input{brahmanas}
 \newpage\mbox{}
 \clearemptydoublepage
+\renewcommand{\prashnaend}[2]{{
+\begin{center}
+#1\\॥#2
+\par 𑌆𑌰𑌣𑍍𑌯𑌕𑍇 𑌆𑌦𑌿𑌤𑌃 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiKanda}} \hspace{4ex} 𑌬𑍍𑌰𑌾𑌹𑍍𑌮𑌣𑍇 𑌆𑌦𑌿𑌤𑌃 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiAdi}}
+
+\closesectionlink
+
+\end{center}}%
+}
+\setcounter{panchadiKanda}{0}
 \chapt{𑌤𑍈𑌤𑍍𑌤𑌿𑌰𑍀𑌯 𑌆𑌰𑌣𑍍𑌯𑌕𑌮𑍍}
 \input{"aranyakas/ArunaPrashnah.tex"}\clearpage
 \input{"aranyakas/SahaVai.tex"}\clearpage
@@ -44,6 +53,16 @@
 \input{"aranyakas/Mahanarayanopanishat.tex"}\clearpage
 \newpage\mbox{}
 \clearemptydoublepage
+\setcounter{panchadiKanda}{0}
+\renewcommand{\prashnaend}[2]{{
+\begin{center}
+#1\\॥#2
+\par 𑌕𑌾𑌠𑌕𑍇 𑌆𑌦𑌿𑌤𑌃 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiKanda}} \hspace{4ex} 𑌬𑍍𑌰𑌾𑌹𑍍𑌮𑌣𑍇 𑌆𑌦𑌿𑌤𑌃 𑌦𑌶𑌿𑌨𑍍𑌯𑌃—\devanumber{\arabic{panchadiAdi}}
+
+\closesectionlink
+
+\end{center}}%
+}
 \input{"aranyakas/Kathaka.tex"}
 %\mbox{}\clearemptydoublepage
 \end{document}

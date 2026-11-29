@@ -1,0 +1,68 @@
+name: Build Grantha PDFs
+
+# Regenerates the Grantha .tex from vedamantra-book (tools/convert.py), builds
+# every PDF with XeLaTeX (tools/build_pdfs.py) and publishes them as the assets
+# of the rolling "pdfs" release:
+#   https://github.com/stotrasamhita/vedamantra-book-grantha/releases/download/pdfs/<name>.pdf
+# <name> is the source file name; Kindle editions end in -kindle; books keep their names.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * 0'   # weekly, to pick up corrections in vedamantra-book
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pdfs
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: stotrasamhita/vedamantra-book
+          path: vedamantra-book
+          sparse-checkout: |
+            kandas
+            ashtakas
+            aranyakas
+            mantras
+      - name: TeX and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            texlive-xetex texlive-latex-extra texlive-latex-recommended texlive-plain-generic \
+            texlive-lang-greek texlive-fonts-recommended lmodern fontconfig fonts-noto-core fonts-noto-extra
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install indic_transliteration==2.3.83
+      - name: Regenerate the Grantha text
+        run: |
+          # the masters are converted too; sparse checkout above has only the text dirs
+          git -C vedamantra-book sparse-checkout disable
+          python tools/convert.py vedamantra-book .
+      - name: Build
+        run: python tools/build_pdfs.py --jobs 4 --books
+      - name: Collect
+        run: |
+          mkdir dist
+          for d in build/*/; do f=$(basename $d); suf=""; case $f in *-kindle) suf="-kindle";; esac
+            for p in $d*.pdf; do cp "$p" "dist/$(basename "$p" .pdf)$suf.pdf"; done; done
+          cp build/*.pdf dist/
+          ls dist | wc -l
+      - name: Publish
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: pdfs
+          name: Grantha PDFs (rebuilt from vedamantra-book)
+          body: Built by .github/workflows/pdfs.yml from vedamantra-book. Each run replaces these files.
+          files: dist/*.pdf
+          make_latest: true
