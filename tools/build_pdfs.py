@@ -20,7 +20,7 @@ FORMATS = {
     'mantras': ('mantras-pdf', 'mantra-template.tex', 'mantras/*.tex'),
     'mantras-kindle': ('mantras-kindle-pdf', 'mantra-kindle-template.tex', 'mantras/*.tex'),
 }
-BOOKS = ['SamhitaBook-kindle', 'BrahmanamBook-print', 'BrahmanamBook-kindle', 'AraNyakabook-print', 'AraNyakabook-kindle', 'vedamantrabook', 'vedamantrabook-kindle']
+BOOKS = ['SamhitaBook-print', 'SamhitaBook-kindle', 'BrahmanamBook-print', 'BrahmanamBook-kindle', 'AraNyakabook-print', 'AraNyakabook-kindle', 'vedamantrabook', 'vedamantrabook-kindle']
 
 
 def xelatex(cwd, tex, job, out, runs=2):

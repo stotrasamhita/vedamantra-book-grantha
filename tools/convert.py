@@ -102,8 +102,25 @@ def main(srcdir, outdir='.'):
             with open(os.path.join(outdir, b + '.tex'), 'w', encoding='utf-8') as out:
                 out.write(convert_tex(open(path, encoding='utf-8').read()))
             n += 1
+    n += samhita_print(outdir)
     n += split_brahmana(outdir)
     print('%d files written' % n)
+
+
+def samhita_print(outdir):
+    """vedamantra-book has only Kindle masters for the Samhita; the A5 print
+    book is the same master with its own switches flipped (two-sided A5, the
+    mirror margins it already carries under \\ifbool{print})."""
+    s = open(os.path.join(outdir, 'SamhitaBook-kindle.tex'), encoding='utf-8').read()
+    for a, b in (('% !TeX root = SamhitaBook-kindle.tex', '% !TeX root = SamhitaBook-print.tex'),
+                 ('\\documentclass[oneside,14pt]{book}', '\\documentclass[twoside,14pt]{book}'),
+                 ('\\setbool{kindle}{true}', '\\setbool{kindle}{false}'),
+                 ('\\setbool{print}{false}', '\\setbool{print}{true}')):
+        assert a in s, a
+        s = s.replace(a, b, 1)
+    with open(os.path.join(outdir, 'SamhitaBook-print.tex'), 'w', encoding='utf-8') as f:
+        f.write(s)
+    return 1
 
 
 def split_brahmana(outdir):
